@@ -4,7 +4,6 @@
 
 import 'dart:math';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_maps_flutter_platform_interface/google_maps_flutter_platform_interface.dart';
 import 'package:polyline_animation_plus/polyline_animation_plus.dart';
@@ -12,6 +11,8 @@ import 'package:polyline_animation_plus/src/utils/route_path.dart';
 import 'package:polyline_animation_plus/src/utils/spherical_util.dart';
 
 import '../fakes/fake_maps_platform.dart';
+
+import '../test_colors.dart';
 
 const _driver = MarkerId('driver');
 const _traveledId = PolylineId('driver#traveled');
@@ -92,16 +93,18 @@ void main() {
         VehicleTracking(
           markerId: _driver,
           route: route,
-          traveled: const RouteStyle(color: Colors.grey, width: 3),
-          remaining: const RouteStyle(color: Colors.blue, width: 8),
+          traveled: const RouteStyle(color: TestColors.grey, width: 3),
+          remaining: const RouteStyle(color: TestColors.blue, width: 8),
         ),
       );
       controller.updateVehicle(at(500, 0));
       await pumpFor(tester, const Duration(seconds: 2));
 
-      expect(platform.polylines[_traveledId]!.color.value, Colors.grey.value);
+      expect(
+          platform.polylines[_traveledId]!.color.value, TestColors.grey.value);
       expect(platform.polylines[_traveledId]!.width, 3);
-      expect(platform.polylines[_remainingId]!.color.value, Colors.blue.value);
+      expect(
+          platform.polylines[_remainingId]!.color.value, TestColors.blue.value);
       expect(platform.polylines[_remainingId]!.width, 8);
       controller.dispose();
     });
@@ -172,7 +175,7 @@ void main() {
         VehicleTracking(
           markerId: _driver,
           route: route,
-          traveled: const RouteStyle(color: Colors.grey, visible: false),
+          traveled: const RouteStyle(color: TestColors.grey, visible: false),
         ),
       );
       controller.updateVehicle(at(500, 0));
@@ -192,7 +195,7 @@ void main() {
           markerId: _driver,
           route: route,
           consumeRoute: false,
-          remaining: const RouteStyle(color: Colors.red),
+          remaining: const RouteStyle(color: TestColors.red),
         ),
       );
       controller.updateVehicle(at(500, 0));
@@ -200,7 +203,8 @@ void main() {
 
       expect(platform.polylines.keys, [_remainingId]);
       expect(platform.polylines[_remainingId]!.points, hasLength(3));
-      expect(platform.polylines[_remainingId]!.color.value, Colors.red.value);
+      expect(
+          platform.polylines[_remainingId]!.color.value, TestColors.red.value);
       controller.dispose();
     });
 

@@ -2,7 +2,7 @@
 // options on the minimum supported version.
 // ignore_for_file: deprecated_member_use
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_maps_flutter_platform_interface/google_maps_flutter_platform_interface.dart';
 import 'package:polyline_animation_plus/polyline_animation_plus.dart';

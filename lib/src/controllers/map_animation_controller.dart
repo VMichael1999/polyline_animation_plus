@@ -2,7 +2,7 @@
 // https://github.com/manishrelani/google_map_animation
 // See LICENSE for the original notice and the changes made in this fork.
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:google_maps_flutter_platform_interface/google_maps_flutter_platform_interface.dart';
 
 import '../managers/animated_marker_manager.dart';

@@ -2,11 +2,13 @@
 // colors on the minimum supported version.
 // ignore_for_file: deprecated_member_use
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_maps_flutter_platform_interface/google_maps_flutter_platform_interface.dart';
 import 'package:polyline_animation_plus/polyline_animation_plus.dart';
 import 'package:polyline_animation_plus/src/managers/animated_polyline_manager.dart';
+
+import '../test_colors.dart';
 
 const _id = PolylineId('p');
 const _other = PolylineId('q');
@@ -86,12 +88,12 @@ void main() {
     await tester.pump();
 
     manager.push(
-      polyline: _polyline.copyWith(colorParam: Colors.red),
+      polyline: _polyline.copyWith(colorParam: TestColors.red),
       polylineAnimator: animator,
     );
     await tester.pump(const Duration(milliseconds: 500));
 
-    expect(updates.last.color.value, Colors.red.value);
+    expect(updates.last.color.value, TestColors.red.value);
     manager.dispose();
   });
 }

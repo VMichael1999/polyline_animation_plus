@@ -4,7 +4,7 @@
 // Internal, not exported: public API docs are only required for exported code.
 // ignore_for_file: public_member_api_docs
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../utils/spherical_util.dart';
 

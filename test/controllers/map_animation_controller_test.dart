@@ -1,9 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_maps_flutter_platform_interface/google_maps_flutter_platform_interface.dart';
 import 'package:polyline_animation_plus/polyline_animation_plus.dart';
 
 import '../fakes/fake_maps_platform.dart';
+
+import '../test_colors.dart';
 
 const _mapId = 7;
 const _a = MarkerId('a');
@@ -14,7 +16,7 @@ const _p2 = PolylineId('p2');
 const _path = [LatLng(0, 0), LatLng(0, 1), LatLng(0, 2), LatLng(0, 3)];
 
 Polyline _line(PolylineId id) =>
-    Polyline(polylineId: id, color: Colors.blue, points: _path);
+    Polyline(polylineId: id, color: TestColors.blue, points: _path);
 
 Marker _marker(MarkerId id, LatLng position) =>
     Marker(markerId: id, position: position);

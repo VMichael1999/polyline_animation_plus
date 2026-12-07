@@ -2,13 +2,15 @@
 // colors on the minimum supported version.
 // ignore_for_file: deprecated_member_use
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_maps_flutter_platform_interface/google_maps_flutter_platform_interface.dart';
 import 'package:polyline_animation_plus/polyline_animation_plus.dart';
 
 import '../fakes/fake_maps_platform.dart';
 import '../fakes/geo.dart';
+
+import '../test_colors.dart';
 
 const _id = PolylineId('route');
 const _driver = MarkerId('driver');
@@ -17,7 +19,7 @@ final _route = [for (var i = 0; i <= 10; i++) at(i * 100.0, 0)];
 
 Polyline get _line => Polyline(
       polylineId: _id,
-      color: Colors.blue,
+      color: TestColors.blue,
       width: 5,
       points: _route,
     );
@@ -242,7 +244,7 @@ void main() {
 
       final drawn = platform.polylines[_id]!;
       expect(drawn.points, _route);
-      expect(drawn.color.value, Colors.blue.value);
+      expect(drawn.color.value, TestColors.blue.value);
       // It stays like this: nothing runs.
       final calls = platform.polylineUpdateCalls;
       await pumpFor(tester, const Duration(seconds: 3));
@@ -261,8 +263,8 @@ void main() {
             id: _id,
             points: _route,
             segments: const [
-              RouteSegment(from: 0, to: 0.5, color: Colors.green),
-              RouteSegment(from: 0.5, to: 1, color: Colors.red),
+              RouteSegment(from: 0, to: 0.5, color: TestColors.green),
+              RouteSegment(from: 0.5, to: 1, color: TestColors.red),
             ],
             polylineAnimator: _snack,
           ),
@@ -293,7 +295,7 @@ void main() {
       await pumpFor(tester, const Duration(seconds: 1));
 
       expect(platform.polylines.keys, [_id]);
-      expect(platform.polylines[_id]!.color.value, Colors.blue.value);
+      expect(platform.polylines[_id]!.color.value, TestColors.blue.value);
       controller.dispose();
     });
 
@@ -347,12 +349,12 @@ void main() {
 
       controller.updatePolylines({
         AnimatedPolyline(
-          polyline: _line.copyWith(colorParam: Colors.red),
+          polyline: _line.copyWith(colorParam: TestColors.red),
           polylineAnimator: _snack,
         ),
       });
 
-      expect(platform.polylines[_id]!.color.value, Colors.red.value);
+      expect(platform.polylines[_id]!.color.value, TestColors.red.value);
       controller.dispose();
     });
 

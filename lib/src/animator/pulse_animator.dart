@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:google_maps_flutter_platform_interface/google_maps_flutter_platform_interface.dart';
 
 import '../utils/route_path.dart';
@@ -68,7 +68,8 @@ class PulseAnimator extends PolylineAnimator {
       Polyline(
         polylineId: PolylineId('${polyline.polylineId.value}#glow'),
         points: points,
-        color: glowColor ?? Color.lerp(polyline.color, Colors.white, 0.55)!,
+        color: glowColor ??
+            Color.lerp(polyline.color, const Color(0xFFFFFFFF), 0.55)!,
         width: polyline.width + glowWidthExtra,
         zIndex: polyline.zIndex + 1,
         startCap: polyline.startCap,

@@ -2,14 +2,16 @@
 // colors on the minimum supported version.
 // ignore_for_file: deprecated_member_use
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_maps_flutter_platform_interface/google_maps_flutter_platform_interface.dart';
 import 'package:polyline_animation_plus/polyline_animation_plus.dart';
 
+import '../test_colors.dart';
+
 const _polyline = Polyline(
   polylineId: PolylineId('p'),
-  color: Colors.black,
+  color: TestColors.black,
   points: [LatLng(0, 0), LatLng(0, 1), LatLng(0, 2), LatLng(0, 3)],
 );
 
@@ -33,43 +35,45 @@ void main() {
 
   group('ColorTransitionAnimation', () {
     const animator = ColorTransitionAnimation(
-      colors: [Colors.red, Colors.blue],
+      colors: [TestColors.red, TestColors.blue],
     );
 
     test('starts with the first color', () {
-      expect(animator.animate(_polyline, 0).color.value, Colors.red.value);
+      expect(animator.animate(_polyline, 0).color.value, TestColors.red.value);
     });
 
     test('reaches the next color halfway', () {
-      expect(animator.animate(_polyline, 0.5).color.value, Colors.blue.value);
+      expect(
+          animator.animate(_polyline, 0.5).color.value, TestColors.blue.value);
     });
 
     test('blends the colors in between', () {
       expect(
         animator.animate(_polyline, 0.25).color.value,
-        Color.lerp(Colors.red, Colors.blue, 0.5)!.value,
+        Color.lerp(TestColors.red, TestColors.blue, 0.5)!.value,
       );
     });
 
     test('is back at the first color at the end, ready to repeat', () {
-      expect(animator.animate(_polyline, 1).color.value, Colors.red.value);
+      expect(animator.animate(_polyline, 1).color.value, TestColors.red.value);
     });
 
     test('does not leave the range of the colors near the end', () {
       const three = ColorTransitionAnimation(
-        colors: [Colors.red, Colors.green, Colors.blue],
+        colors: [TestColors.red, TestColors.green, TestColors.blue],
       );
       final value = three.animate(_polyline, 0.999).color.value;
       // Almost red: the red channel is high and the blue one is low.
       expect((value >> 16) & 0xFF, greaterThan(0xF0));
       expect(value & 0xFF, lessThan(0x40));
-      expect(three.animate(_polyline, 1).color.value, Colors.red.value);
+      expect(three.animate(_polyline, 1).color.value, TestColors.red.value);
     });
 
     test('a single color stays that color', () {
-      const single = ColorTransitionAnimation(colors: [Colors.green]);
-      expect(single.animate(_polyline, 0.4).color.value, Colors.green.value);
-      expect(single.animate(_polyline, 1).color.value, Colors.green.value);
+      const single = ColorTransitionAnimation(colors: [TestColors.green]);
+      expect(
+          single.animate(_polyline, 0.4).color.value, TestColors.green.value);
+      expect(single.animate(_polyline, 1).color.value, TestColors.green.value);
     });
 
     test('without colors the polyline is left unchanged', () {

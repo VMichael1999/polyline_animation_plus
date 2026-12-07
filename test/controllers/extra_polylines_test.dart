@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_maps_flutter_platform_interface/google_maps_flutter_platform_interface.dart';
 import 'package:polyline_animation_plus/polyline_animation_plus.dart';
 
 import '../fakes/fake_maps_platform.dart';
+
+import '../test_colors.dart';
 
 const _id = PolylineId('p');
 const _extraId = PolylineId('p#extra');
@@ -24,7 +25,7 @@ class _WithExtra extends PolylineAnimator {
           Polyline(
             polylineId: _extraId,
             points: polyline.points,
-            color: Colors.red,
+            color: TestColors.red,
           ),
       ];
 }

@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:polyline_animation_plus/polyline_animation_plus.dart';
+
+import '../test_colors.dart';
 
 void main() {
   test('SnackAnimator accepts delays', () {
@@ -14,7 +15,7 @@ void main() {
 
   test('ColorTransitionAnimation accepts repeatCount, reverse and delays', () {
     const animator = ColorTransitionAnimation(
-      colors: [Colors.red, Colors.blue],
+      colors: [TestColors.red, TestColors.blue],
       repeat: true,
       repeatCount: 3,
       reverse: true,

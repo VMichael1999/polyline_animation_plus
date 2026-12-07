@@ -2,12 +2,14 @@
 // minimum supported version.
 // ignore_for_file: deprecated_member_use
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_maps_flutter_platform_interface/google_maps_flutter_platform_interface.dart';
 import 'package:polyline_animation_plus/polyline_animation_plus.dart';
 
 import '../fakes/geo.dart';
+
+import '../test_colors.dart';
 
 void main() {
   // A straight route of 1000 m.
@@ -135,7 +137,7 @@ void main() {
           const PulseAnimator(), isNot(const PulseAnimator(glowLength: 0.3)));
       expect(
         const PulseAnimator(),
-        isNot(const PulseAnimator(glowColor: Colors.red)),
+        isNot(const PulseAnimator(glowColor: TestColors.red)),
       );
       expect(
           const PulseAnimator(), isNot(const PulseAnimator(baseOpacity: 0.5)));
