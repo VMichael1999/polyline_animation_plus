@@ -1,3 +1,7 @@
+## 1.3.1
+
+- LICENSE now uses the standard BSD-3-Clause text, with both copyright notices, so pub.dev and GitHub detect it. The license itself has not changed.
+
 ## 1.3.0
 
 This version also contains everything that was planned for 1.2.0, which was not published on its own.
