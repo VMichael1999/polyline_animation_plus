@@ -1,3 +1,8 @@
+## 1.3.2
+
+- The package imports `package:flutter/widgets.dart` instead of `package:flutter/material.dart`, which is deprecated since Flutter 3.47. Nothing changes in the API, and Flutter 3.22 is still supported.
+- The example app uses `package:material_ui` and Android Gradle Plugin 9.1.1.
+
 ## 1.3.1
 
 - LICENSE now uses the standard BSD-3-Clause text, with both copyright notices, so pub.dev and GitHub detect it. The license itself has not changed.
